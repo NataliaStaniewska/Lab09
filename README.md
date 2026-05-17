@@ -1,29 +1,13 @@
-## Zadanie 2
+W ramach tego laboratorium skonfigurowałam Apache Spark oraz PySpark. 
+W pliku spark_walmart.py wczytałam dane do DataFrame i wykonałam podstawowe operacje takie jak filtrowanie, grupowanie itp.
+Przetworzony DataFrame zapisałam do pliku CSV oraz do Parquet w folderze output.
+W pliku spark_rdd_walmart.py dane wczytałam do RDD i również wykonałam podstawowe operacje.
 
-Na podstawie raportu można stwierdzić, że wystąpił drift danych. Drift został wykryty dla 3 z 5 cech czyli 60% kolumn.
-Evidently uznało, że wystąpił drift całego zbioru danych, ponieważ próg driftu wynosi 0.5 a w naszym zbiorze wynosi 0.6.
-Drift został wykryty dla cech: feature_1, feature_2 oraz feature_4.
-Można wywnioskować, że dane produkcyjne różnią się od danych historycznych, dlatego model powinien być dalej monitorowany.
-![](zad2v1.png)
-![](zad2v2.png)
+Wyniki działania spark_walmart.py:
+![](ss1v1.png)
+![](ss1v2.png)
+![](ss1v3.png)
 
-## Zadanie 3
-
-Dla zbioru historycznego model uzyskał bardzo dobre wyniki:
-- Accuracy: 1.000
-- Precision: 1.000
-- Recall: 1.000
-- F1: 1.000
-
-Dla zbioru produkcyjnego natomiast wyniki były znacznie gorsze:
-- Accuracy: 0.213
-- Precision: 0.256
-- Recall: 0.300
-- F1: 0.276
-
-Na podstawie wyników można stwierdzić znaczący spadek jakości modelu na danych produkcyjnych, co najprawdopodobjniej jest
-spowodowane wczesniej wykrytym driftem danych.
-W takiej sytuacji należy dalej monitorować model, zebrać więcej aktualnych danych i rozważyć ponowne trenowanie modelu.
-![](zad3v1.png)
-![](zad3v2.png)
-![](zad3v3.png)
+Wyniki działania spark_rdd_walmart.py:
+![](ss2v1.png)
+![](ss2v2.png)
